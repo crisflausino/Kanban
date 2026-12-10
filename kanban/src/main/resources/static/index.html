@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="marca">
+            <h1>Nosso Kanban</h1>
+            <p class="subtitulo">Quadro de atividades da produção</p>
+        </div>
+        <div class="acoes_topo">
+            <button type="button" id="btn_novo_bloco" class="bloco_novo">+ Novo bloco</button>
+            <button type="button" id="btn_nova_atividade" class="botao botao_primario">+ Nova atividade</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Os blocos e os cartões são montados pelo script.js com os dados da API -->
+        <section id="quadro" aria-label="Quadro Kanban"></section>
+    </main>
+
+    <!-- Aviso rápido (erros e confirmações) -->
+    <div id="aviso" class="aviso" role="status" hidden></div>
+
+    <!-- Janela para criar ou editar uma atividade (tarefa) -->
+    <dialog id="dialogo_tarefa">
+        <form method="dialog" class="formulario">
+            <h2>Nova atividade</h2>
+
+            <label for="campo_titulo">Título</label>
+            <input type="text" id="campo_titulo" name="titulo" required maxlength="120">
+
+            <label for="campo_descricao">Descrição</label>
+            <textarea id="campo_descricao" name="descricao" rows="3" maxlength="1000"></textarea>
+
+            <div class="formulario_linha">
+                <div>
+                    <label for="campo_data">Data de entrega</label>
+                    <input type="date" id="campo_data" name="dataEntrega">
+                </div>
+                <div>
+                    <label for="campo_prioridade">Prioridade</label>
+                    <select id="campo_prioridade" name="prioridade">
+                        <option>Baixa</option>
+                        <option>Média</option>
+                        <option>Alta</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="campo_coluna">Bloco</label>
+            <select id="campo_coluna" name="colunaId"></select>
+
+            <div class="formulario_botoes">
+                <button type="button" class="botao btn_cancelar">Cancelar</button>
+                <button type="submit" class="botao botao_primario">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Janela para criar um bloco (coluna) -->
+    <dialog id="dialogo_bloco">
+        <form method="dialog" class="formulario">
+            <h2>Novo bloco</h2>
+
+            <label for="campo_nome_bloco">Nome do bloco</label>
+            <input type="text" id="campo_nome_bloco" name="nome" required maxlength="40" placeholder="Ex.: Aguardando peças">
+
+            <div class="formulario_botoes">
+                <button type="button" class="botao btn_cancelar">Cancelar</button>
+                <button type="submit" class="botao botao_primario">Criar bloco</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
